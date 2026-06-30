@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Squishy DIY - วิธีทำสกุชชี่โฮมเมดแสนง่าย</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500&display=swap');
+
+        /* สไตล์หลักและการคุมโทนสีฟ้า-ขาว */
+        :root {
+            --primary-blue: #a2d2ff;
+            --light-blue: #e8f4f8;
+            --dark-blue: #4a90e2;
+            --white: #ffffff;
+            --text-color: #556270;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Mitr', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-blue);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header / Banner */
+        header {
+            background: linear-gradient(135deg, var(--white) 0%, var(--primary-blue) 100%);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 5px rounded var(--white);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        header h1 {
+            color: var(--dark-blue);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px var(--white);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #667584;
+        }
+
+        /* ส่วนเนื้อหาหลัก */
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* ส่วนเตรียมอุปกรณ์ */
+        .materials-section {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(162, 210, 255, 0.2);
+            margin-bottom: 40px;
+            border: 2px solid var(--primary-blue);
+        }
+
+        .section-title {
+            color: var(--dark-blue);
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '☁️';
+            display: block;
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            text-align: center;
+        }
+
+        .material-item {
+            background-color: var(--light-blue);
+            padding: 15px;
+            border-radius: 15px;
+            font-weight: 500;
+            transition: transform 0.2s;
+        }
+
+        .material-item:hover {
+            transform: scale(1.05);
+            background-color: #d2e9f9;
+        }
+
+        /* ส่วนขั้นตอนการทำ (Interactive Steps) */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .step-card {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(162, 210, 255, 0.15);
+            border-left: 8px solid var(--primary-blue);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* เอฟเฟกต์เมื่อ Hover การ์ดขั้นตอน */
+        .step-card:hover {
+            transform: translateY(-5px);
+            border-left-color: var(--dark-blue);
+            box-shadow: 0 12px 25px rgba(74, 144, 226, 0.2);
+        }
+
+        .step-number {
+            font-size: 1.1rem;
+            color: var(--dark-blue);
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .step-title {
+            font-size: 1.4rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .step-detail {
+            font-size: 1rem;
+            color: #666;
+            display: none; /* ซ่อนไว้ก่อนเพื่อให้กดขยายดูได้ด้วย JS */
+            padding-top: 10px;
+            border-top: 1px dashed var(--light-blue);
+        }
+
+        /* คลาสสิกสำหรับการเปิดดูรายละเอียด */
+        .step-card.active .step-detail {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .hint-text {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 60px;
+            background-color: var(--white);
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ส่วนหัวเว็บไซต์ -->
+    <header>
+        <h1>Squishy DIY Studio ✨</h1>
+        <p>สร้างสรรค์สกุชชี่นุ่มฟู สโลว์ชิ้นเดียวในโลกด้วยมือคุณเอง</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- ส่วนอุปกรณ์ -->
+        <section class="materials-section">
+            <h2 class="section-title">อุปกรณ์ที่ต้องเตรียม</h2>
+            <div class="materials-grid">
+                <div class="material-item">🧽 ฟองน้ำเนื้อละเอียด</div>
+                <div class="material-item">✂️ กรรไกรตัดแต่ง</div>
+                <div class="material-item">🎨 สีอะคริลิก</div>
+                <div class="material-item">🧴 กาวลาเท็กซ์ / กาวใส</div>
+                <div class="material-item">🖌️ พู่กันและจานสี</div>
+            </div>
+        </section>
+
+        <!-- ส่วนขั้นตอนการทำ -->
+        <section>
+            <h2 class="section-title">ขั้นตอนการทำอย่างละเอียด</h2>
+            <p class="hint-text">💡 คลิกที่กล่องขั้นตอนเพื่อเปิดดูคำแนะนำเพิ่มเติมอย่างละเอียด</p>
+            
+            <div class="steps-container">
+                <!-- ขั้นตอนที่ 1 -->
+                <div class="step-card active"> <!-- ตั้งค่าให้ใบแรกเปิดไว้ก่อนเป็นตัวอย่าง -->
+                    <div class="step-number">Step 01</div>
+                    <div class="step-title">ออกแบบและตัดโครงร่างฟองน้ำ</div>
+                    <div class="step-detail">
+                        คิดรูปทรงที่ต้องการ (เช่น ขนมปัง เค้ก หรือผลไม้) จากนั้นใช้ปากกาเมจิกวาดโครงร่างลงบนฟองน้ำเบาๆ แล้วใช้กรรไกรค่อยๆ ตัดแบ่งฟองน้ำตามรูปทรงหลักออกมาก่อนเพื่อความสะดวกในการตกแต่งขั้นต่อไป
+                    </div>
+                </div>
+
+                <!-- ขั้นตอนที่ 2 -->
+                <div class="step-card">
+                    <div class="step-number">Step 02</div>
+                    <div class="step-title">เล็มและเก็บรายละเอียดทรงสกุชชี่</div>
+                    <div class="step-detail">
+                        ขั้นตอนนี้ต้องใช้ความใจเย็น โดยใช้กรรไกรเล็มขอบและมุมของฟองน้ำให้มีความโค้งมนและเรียบเนียนที่สุดเท่าที่จะทำได้ ยิ่งเล็มฟองน้ำได้เนียนเท่าไหร่ เวลาลงสีสกุชชี่ก็จะยิ่งสวยงามและดูน่ารักน่าบีบมากขึ้นเท่านั้น
+                    </div>
+                </div>
+
+                <!-- ขั้นตอนที่ 3 -->
+                <div class="step-card">
+                    <div class="step-number">Step 03</div>
+                    <div class="step-title">ผสมซอสสำหรับเคลือบและลงสี</div>
+                    <div class="step-detail">
+                        ผสมกาวลาเท็กซ์เข้ากับสีอะคริลิกตามโทนสีที่ต้องการ (กาวจะช่วยให้เนื้อสีมีความยืดหยุ่น บีบแล้วสีไม่แตก) จากนั้นใช้พู่กันหรือฟองน้ำชิ้นเล็กๆ ชุบสีทาเคลือบให้ทั่วชิ้นงาน โดยควรทาบางๆ เป็นชั้นแรกแล้วรอให้แห้งสนิท ก่อนจะทาซ้ำอีก 1-2 รอบเพื่อความเนียน
+                    </div>
+                </div>
+
+                <!-- ขั้นตอนที่ 4 -->
+                <div class="step-card">
+                    <div class="step-number">Step 04</div>
+                    <div class="step-title">ตกแต่งหน้าตาและตากให้แห้ง</div>
+                    <div class="step-detail">
+                        เติมรายละเอียดความน่ารัก เช่น วาดตา ปาก หรือราดซอสช็อกโกแลตจำลองลงไป เมื่อตกแต่งเสร็จแล้ว ให้นำไปวางไว้ในที่ร่มที่มีลมโกรก ห้ามโดนแดดจัด ทิ้งไว้ประมาณ 1 วันจนกว่ากาวและสีจะแห้งสนิทร้อยเปอร์เซ็นต์ คุณก็จะได้สกุชชี่สุดสโลว์ไปบีบเล่นแล้ว!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ส่วนท้ายเว็บ -->
+    <footer>
+        <p>© 2026 Squishy DIY Studio - มอบความนุ่มฟูในโทนพาสเทล ☁️💙</p>
+    </footer>
+
+    <!-- JavaScript สำหรับระบบ Interactive -->
+    <script>
+        // ดึงการ์ดขั้นตอนทั้งหมดมาสร้าง Event ลิสเซนเนอร์
+        const stepCards = document.querySelectorAll('.step-card');
+
+        stepCards.forEach(card => {
+            card.addEventListener('click', () => {
+                // หากต้องการให้คลิกแล้วปิดใบอื่นอัตโนมัติ ให้ปลดคอมเมนต์โค้ดด้านล่างนี้ครับ
+                /*
+                stepCards.forEach(c => {
+                    if(c !== card) c.classList.remove('active');
+                });
+                */
+                
+                // สลับคลาส active เพื่อเปิด-ปิดรายละเอียด
+                card.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
